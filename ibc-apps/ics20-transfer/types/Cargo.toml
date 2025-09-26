@@ -24,7 +24,7 @@ arbitrary       = { workspace = true, optional = true }
 borsh           = { workspace = true, optional = true }
 derive_more     = { workspace = true }
 displaydoc      = { workspace = true }
-primitive-types = { version = "0.13.1", default-features = false, features = [ "serde_no_std" ] }
+primitive-types = { version = "0.14.0", default-features = false, features = [ "serde_no_std" ] }
 schemars        = { workspace = true, optional = true }
 serde           = { workspace = true, optional = true }
 uint            = { version = "0.10", default-features = false }
