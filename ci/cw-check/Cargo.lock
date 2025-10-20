@@ -339,7 +339,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f86b4d949b6041519c58993a73f4bbfba8083ba14f7001eae704865a09065845"
 dependencies = [
  "cosmwasm-schema-derive",
- "schemars",
+ "schemars 0.8.22",
  "serde",
  "serde_json",
  "thiserror",
@@ -371,7 +371,7 @@ dependencies = [
  "derive_more",
  "hex",
  "rand_core",
- "schemars",
+ "schemars 0.8.22",
  "serde",
  "serde-json-wasm",
  "sha2",
@@ -882,7 +882,7 @@ dependencies = [
  "ibc-proto",
  "parity-scale-codec",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
  "sha2",
  "subtle-encoding",
@@ -928,7 +928,7 @@ dependencies = [
  "ibc-proto",
  "parity-scale-codec",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
  "subtle-encoding",
  "tendermint",
@@ -946,7 +946,7 @@ dependencies = [
  "ics23",
  "parity-scale-codec",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
  "subtle-encoding",
 ]
@@ -977,7 +977,7 @@ dependencies = [
  "ibc-proto",
  "parity-scale-codec",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
  "subtle-encoding",
  "tendermint",
@@ -1013,7 +1013,7 @@ dependencies = [
  "ibc-proto",
  "parity-scale-codec",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
  "subtle-encoding",
  "tendermint",
@@ -1047,7 +1047,7 @@ dependencies = [
  "parity-scale-codec",
  "prost",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
 ]
 
@@ -1075,7 +1075,7 @@ dependencies = [
  "ibc-proto",
  "parity-scale-codec",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
  "subtle-encoding",
  "tendermint",
@@ -1100,7 +1100,7 @@ dependencies = [
  "parity-scale-codec",
  "prost",
  "scale-info",
- "schemars",
+ "schemars 1.0.4",
  "serde",
  "time",
 ]
@@ -1118,7 +1118,7 @@ dependencies = [
  "ics23",
  "informalsystems-pbjson",
  "prost",
- "schemars",
+ "schemars 0.8.22",
  "serde",
  "subtle-encoding",
  "tendermint-proto",
@@ -1480,6 +1480,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "ref-cast"
+version = "1.0.25"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f354300ae66f76f1c85c5f84693f0ce81d747e2c3f21a45fef496d89c960bf7d"
+dependencies = [
+ "ref-cast-impl",
+]
+
+[[package]]
+name = "ref-cast-impl"
+version = "1.0.25"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b7186006dcb21920990093f30e3dea63b7d6e977bf1256be20c3563a5db070da"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.89",
+]
+
+[[package]]
 name = "rfc6979"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1545,21 +1565,46 @@ dependencies = [
 
 [[package]]
 name = "schemars"
-version = "0.8.21"
+version = "0.8.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09c024468a378b7e36765cd36702b7a90cc3cba11654f6685c8f233408e89e92"
+checksum = "3fbf2ae1b8bc8e02df939598064d22402220cd5bbcca1c76f7d6a310974d5615"
 dependencies = [
  "dyn-clone",
- "schemars_derive",
+ "schemars_derive 0.8.22",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "schemars"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "82d20c4491bc164fa2f6c5d44565947a52ad80b9505d8e36f8d54c27c739fcd0"
+dependencies = [
+ "dyn-clone",
+ "ref-cast",
+ "schemars_derive 1.0.4",
  "serde",
  "serde_json",
 ]
 
 [[package]]
 name = "schemars_derive"
-version = "0.8.21"
+version = "0.8.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1eee588578aff73f856ab961cd2f79e36bc45d7ded33a7562adba4667aecc0e"
+checksum = "32e265784ad618884abaea0600a9adf15393368d840e0222d101a072f3f7534d"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "serde_derive_internals",
+ "syn 2.0.89",
+]
+
+[[package]]
+name = "schemars_derive"
+version = "1.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33d020396d1d138dc19f1165df7545479dcd58d93810dc5d646a16e55abefa80"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1785,7 +1830,7 @@ dependencies = [
  "parity-scale-codec",
  "prost",
  "scale-info",
- "schemars",
+ "schemars 0.8.22",
  "serde",
  "serde_bytes",
  "subtle-encoding",
