@@ -29,7 +29,7 @@ jobs:
   cw-check:
     runs-on: ubuntu-20.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # only for caching cargo build artifacts from `cosmwasm/optimizer`
       - uses: actions-rust-lang/setup-rust-toolchain@v1
